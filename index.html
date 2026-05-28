@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>アガスティアの葉 — ナディ占星術 AI鑑定</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:radial-gradient(ellipse at 20% 5%,#1a0d00,#0d0600 50%,#050300);color:#e8d5a0;font-family:'Noto Serif JP',serif}
+@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes sh{0%{background-position:-200% center}100%{background-position:200% center}}
+@keyframes sp{to{transform:rotate(360deg)}}
+@keyframes pu{0%,100%{opacity:1}50%{opacity:.2}}
+@keyframes tw{from{opacity:.03}to{opacity:.95}}
+@keyframes sc{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+.gd{background:linear-gradient(90deg,#b8860b,#daa520,#f5d060,#daa520,#b8860b);background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:sh 4s linear infinite}
+.tl{background:linear-gradient(90deg,#20a0b0,#60d0e0,#20a0b0);background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:sh 4s linear infinite 1s}
+.gn{background:linear-gradient(90deg,#40a060,#7ae0a0,#40a060);background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:sh 4s linear infinite .5s}
+.pv{background:linear-gradient(90deg,#8040c0,#c080ff,#a060d0,#8040c0);background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:sh 4s linear infinite}
+#stars{position:fixed;inset:0;pointer-events:none;z-index:0}
+.star{position:absolute;border-radius:50%}
+.wrap{position:relative;z-index:1;max-width:720px;margin:0 auto;padding:0 16px 80px}
+.card{background:rgba(20,12,5,.96);border:1px solid rgba(180,140,60,.25);border-radius:20px;padding:22px;margin-bottom:14px;backdrop-filter:blur(16px)}
+.card-glow{border-color:rgba(220,180,80,.55)!important;box-shadow:0 0 30px rgba(200,160,40,.2)}
+.card-blue{background:rgba(4,16,20,.96);border:1px solid rgba(80,180,200,.3);border-radius:20px;padding:22px;margin-bottom:14px;backdrop-filter:blur(16px)}
+.card-blue-glow{border-color:rgba(80,180,200,.55)!important;box-shadow:0 0 30px rgba(80,180,200,.2)}
+.card-green{background:rgba(4,20,10,.96);border:1px solid rgba(100,200,130,.3);border-radius:20px;padding:22px;margin-bottom:14px;backdrop-filter:blur(16px)}
+.card-green-glow{border-color:rgba(100,200,130,.55)!important;box-shadow:0 0 30px rgba(100,200,130,.2)}
+.card-purple{background:rgba(10,5,20,.96);border:1px solid rgba(180,120,255,.3);border-radius:20px;padding:22px;margin-bottom:14px;backdrop-filter:blur(16px)}
+.card-purple-glow{border-color:rgba(180,120,255,.55)!important;box-shadow:0 0 30px rgba(180,120,255,.2)}
+.menu-card{border-radius:20px;padding:22px;margin-bottom:13px;cursor:pointer;border:1px solid;transition:transform .2s;backdrop-filter:blur(14px)}
+.menu-card:hover{transform:translateY(-3px)}
+.pill{display:inline-block;background:rgba(180,140,60,.12);border:1px solid rgba(180,140,60,.4);border-radius:999px;padding:5px 13px;font-size:12px;margin:3px;color:#daa520}
+.dpill{display:inline-block;background:rgba(80,180,200,.12);border:1px solid rgba(80,180,200,.4);border-radius:999px;padding:5px 13px;font-size:12px;margin:3px;color:#60d0e0}
+.gpill{display:inline-block;background:rgba(100,200,130,.12);border:1px solid rgba(100,200,130,.4);border-radius:999px;padding:5px 13px;font-size:12px;margin:3px;color:#7ae0a0}
+.ppill{display:inline-block;background:rgba(180,120,255,.12);border:1px solid rgba(180,120,255,.4);border-radius:999px;padding:5px 13px;font-size:12px;margin:3px;color:#c080ff}
+.sb{background:rgba(180,140,60,.05);border:1px solid rgba(180,140,60,.18);border-radius:12px;padding:14px}
+.dsb{background:rgba(80,180,200,.05);border:1px solid rgba(80,180,200,.18);border-radius:12px;padding:14px}
+.gsb{background:rgba(100,200,130,.05);border:1px solid rgba(100,200,130,.18);border-radius:12px;padding:14px}
+.psb{background:rgba(180,120,255,.05);border:1px solid rgba(180,120,255,.18);border-radius:12px;padding:14px}
+.pblock{background:rgba(180,120,255,.05);border:1px solid rgba(180,120,255,.2);border-radius:14px;padding:18px;margin-bottom:12px;white-space:pre-line;font-size:14px;line-height:2.2;color:#e0d0ff}
+.dv{display:flex;align-items:center;gap:12px;margin:14px 0;color:rgba(180,140,60,.4);font-size:11px;letter-spacing:4px}
+.dv::before,.dv::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(180,140,60,.35),transparent)}
+.inp{display:block;width:100%;padding:13px 16px;background:rgba(10,6,2,.95);border:1px solid rgba(180,140,60,.45);border-radius:10px;color:#f0d080;font-size:16px;font-family:inherit;outline:none;-webkit-appearance:none}
+.txa{display:block;width:100%;min-height:110px;padding:14px 16px;background:rgba(10,6,2,.95);border:2px solid rgba(180,140,60,.5);border-radius:12px;color:#f0e8c0;font-size:16px;font-family:inherit;line-height:1.9;outline:none;resize:vertical;-webkit-appearance:none}
+.lb{display:block;font-size:11px;color:#c8a050;margin-bottom:6px;letter-spacing:2px}
+.bm{width:100%;padding:16px;background:linear-gradient(135deg,#6b3e00,#c8860a,#f0c040,#c8860a,#6b3e00);background-size:200% auto;animation:sh 4s linear infinite;border:none;border-radius:999px;font-size:16px;font-weight:900;color:#1a0800;cursor:pointer;font-family:inherit;letter-spacing:3px;margin-top:14px}
+.dbm{width:100%;padding:16px;background:linear-gradient(135deg,#106080,#60d0e0,#2090a0);border:none;border-radius:999px;font-size:16px;font-weight:900;color:#e0f8ff;cursor:pointer;font-family:inherit;letter-spacing:3px;margin-top:14px}
+.gbm{width:100%;padding:16px;background:linear-gradient(135deg,#106030,#7ae0a0,#209050);border:none;border-radius:999px;font-size:16px;font-weight:900;color:#e0fff0;cursor:pointer;font-family:inherit;letter-spacing:3px;margin-top:14px}
+.pbm{width:100%;padding:16px;background:linear-gradient(135deg,#6020b0,#c080ff,#8040d0);border:none;border-radius:999px;font-size:16px;font-weight:900;color:#f0e8ff;cursor:pointer;font-family:inherit;letter-spacing:3px;margin-top:14px}
+.bs{width:100%;padding:12px;background:transparent;border:1px solid rgba(180,140,60,.35);border-radius:999px;font-size:13px;color:#c8a050;cursor:pointer;font-family:inherit;margin-top:8px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.err{color:#e07070;font-size:13px;text-align:center;margin-top:10px}
+.fortune-orb{width:120px;height:120px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0 auto;animation:sc 3s ease infinite}
+.spinner{width:62px;height:62px;border-radius:50%;margin:0 auto 24px;animation:sp 1.2s linear infinite}
+.lucky-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+@media(max-width:600px){.g2{grid-template-columns:1fr}.lucky-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="stars"></div>
+<div class="wrap">
+<header style="text-align:center;padding:46px 16px 22px">
+  <div style="font-size:10px;letter-spacing:9px;color:#5a3a10;margin-bottom:12px">NADI JYOTISH · ナディ占星術 AI 鑑定</div>
+  <div style="font-size:52px;margin-bottom:10px;filter:drop-shadow(0 0 22px rgba(200,160,40,.6));animation:fl 4s ease-in-out infinite">🌿</div>
+  <h1 style="margin:0;font-weight:900;line-height:1.5">
+    <div class="gd" style="font-size:clamp(22px,5vw,32px);letter-spacing:4px">アガスティアの葉</div>
+    <div style="font-size:clamp(12px,3vw,16px);letter-spacing:6px;margin-top:6px;color:#6a4a20">デジタル・ナディ占星術</div>
+  </h1>
+</header>
+<div id="app"></div>
+</div>
+<script>
+(function(){
+  const el=document.getElementById('stars');let x=77777;
+  const r=()=>{x=(x*1664525+1013904223)&0xffffffff;return(x>>>0)/4294967296;};
+  for(let i=0;i<80;i++){const s=document.createElement('div');s.className='star';
+    const sz=r()>.9?3:r()>.7?2:1,col=r()>.85?'#ffd700':'#fff';
+    s.style.cssText='width:'+sz+'px;height:'+sz+'px;background:'+col+';left:'+r()*100+'%;top:'+r()*100+'%;opacity:'+(0.05+r()*.75)+';animation:tw '+(1.5+r()*5)+'s ease-in-out infinite alternate;animation-delay:'+r()*7+'s'+(col==='#ffd700'?';box-shadow:0 0 4px rgba(255,215,0,.5)':'');
+    el.appendChild(s);}
+})();
+
+const NAKS=[
+  {name:"アシュヴィニー",ruler:"ケートゥ",symbol:"馬の頭",quality:"軽快・行動力・癒し",deity:"アシュヴィン双神"},
+  {name:"バラニー",ruler:"金星",symbol:"女陰",quality:"変容・情熱・創造力",deity:"ヤマ"},
+  {name:"クリッティカー",ruler:"太陽",symbol:"剃刀",quality:"浄化・意志・変革",deity:"アグニ"},
+  {name:"ローヒニー",ruler:"月",symbol:"牛車",quality:"豊穣・美・創造",deity:"ブラフマー"},
+  {name:"ムリガシラー",ruler:"火星",symbol:"鹿の頭",quality:"探求・好奇心・優雅",deity:"ソーマ"},
+  {name:"アールドラー",ruler:"ラーフ",symbol:"宝石",quality:"嵐・変革・覚醒",deity:"ルドラ"},
+  {name:"プナルヴァス",ruler:"木星",symbol:"弓と箭",quality:"再生・帰還・豊かさ",deity:"アディティ"},
+  {name:"プシャ",ruler:"土星",symbol:"牛の乳房",quality:"養育・保護・繁栄",deity:"ブリハスパティ"},
+  {name:"アシュレーシャ",ruler:"水星",symbol:"蛇の輪",quality:"洞察・変容・神秘",deity:"サルパ"},
+  {name:"マガー",ruler:"ケートゥ",symbol:"玉座",quality:"権威・先祖・遺産",deity:"ピトリ"},
+  {name:"プールヴァ・パールグニー",ruler:"金星",symbol:"前脚",quality:"楽しみ・愛・創造",deity:"バガ"},
+  {name:"ウッタラ・パールグニー",ruler:"太陽",symbol:"後脚",quality:"友情・支援・繁栄",deity:"アリヤマン"},
+  {name:"ハスタ",ruler:"月",symbol:"手のひら",quality:"技巧・癒し・器用さ",deity:"サヴィトリ"},
+  {name:"チトラー",ruler:"火星",symbol:"真珠",quality:"美・創造・鮮やかさ",deity:"トヴァシュトリ"},
+  {name:"スヴァーティ",ruler:"ラーフ",symbol:"珊瑚",quality:"独立・自由・柔軟",deity:"ヴァーユ"},
+  {name:"ヴィシャーカー",ruler:"木星",symbol:"凱旋門",quality:"目的・情熱・達成",deity:"インドラ"},
+  {name:"アヌラーダ",ruler:"土星",symbol:"蓮の花",quality:"友情・繁栄・献身",deity:"ミトラ"},
+  {name:"ジェーシュター",ruler:"水星",symbol:"丸いお守り",quality:"保護・力・神秘",deity:"インドラ"},
+  {name:"ムーラ",ruler:"ケートゥ",symbol:"根",quality:"根源・変革・解放",deity:"ニリティ"},
+  {name:"プールヴァ・アシャーダ",ruler:"金星",symbol:"牙",quality:"浄化・勝利・誇り",deity:"アパス"},
+  {name:"ウッタラ・アシャーダ",ruler:"太陽",symbol:"象の牙",quality:"最終的勝利・徳",deity:"ヴィシュヴェーデーヴァ"},
+  {name:"シュラヴァナ",ruler:"月",symbol:"三本の足跡",quality:"学習・伝達・聴く力",deity:"ヴィシュヌ"},
+  {name:"ダニシュター",ruler:"火星",symbol:"太鼓",quality:"富・音楽・行進",deity:"アシュタヴァス"},
+  {name:"シャタビシャ",ruler:"ラーフ",symbol:"空の円",quality:"癒し・秘密・宇宙",deity:"ヴァルナ"},
+  {name:"プールヴァ・バードラパダー",ruler:"木星",symbol:"双頭の男",quality:"変革・火・精神",deity:"アジャ"},
+  {name:"ウッタラ・バードラパダー",ruler:"土星",symbol:"双子",quality:"深淵・知恵・安定",deity:"アヒル"},
+  {name:"レーヴァティ",ruler:"水星",symbol:"魚一対",quality:"豊かさ・旅・保護",deity:"プーシャン"},
+];
+const RASHIS=[
+  {name:"メーシャ（牡羊）",el:"火",gem:"赤珊瑚",mantra:"Om Mangalaya Namah",dir:"南"},
+  {name:"ヴリシャバ（牡牛）",el:"土",gem:"ダイヤ",mantra:"Om Shukraya Namah",dir:"北"},
+  {name:"ミトゥナ（双子）",el:"風",gem:"エメラルド",mantra:"Om Budhaya Namah",dir:"東"},
+  {name:"カルカ（蟹）",el:"水",gem:"真珠",mantra:"Om Chandraya Namah",dir:"西"},
+  {name:"シンハ（獅子）",el:"火",gem:"ルビー",mantra:"Om Suryaya Namah",dir:"南"},
+  {name:"カニャー（乙女）",el:"土",gem:"エメラルド",mantra:"Om Budhaya Namah",dir:"北"},
+  {name:"トゥラー（天秤）",el:"風",gem:"ダイヤ",mantra:"Om Shukraya Namah",dir:"東"},
+  {name:"ヴリシュチカ（蠍）",el:"水",gem:"赤珊瑚",mantra:"Om Mangalaya Namah",dir:"西"},
+  {name:"ダヌ（射手）",el:"火",gem:"黄玉",mantra:"Om Guruve Namah",dir:"南"},
+  {name:"マカラ（山羊）",el:"土",gem:"サファイア",mantra:"Om Shanaye Namah",dir:"北"},
+  {name:"クンバ（水瓶）",el:"風",gem:"サファイア",mantra:"Om Shanaye Namah",dir:"東"},
+  {name:"ミーナ（魚）",el:"水",gem:"黄玉",mantra:"Om Guruve Namah",dir:"西"},
+];
+const DL=["ケートゥ","金星","太陽","月","火星","ラーフ","木星","土星","水星"],DY=[7,20,6,10,7,18,16,19,17];
+const RISHIS=[
+  {name:"アガスティア",specialty:"運命と解脱",mantra:"Om Agastyaya Namah",region:"南インド"},
+  {name:"ヴァシシュタ",specialty:"精神的成長と王道",mantra:"Om Vasisthaya Namah",region:"北インド"},
+  {name:"ヴィシュワーミトラ",specialty:"変革と勇気",mantra:"Om Vishvamitrayai Namah",region:"中部インド"},
+  {name:"ブリグ",specialty:"過去世と業（カルマ）",mantra:"Om Bhrigave Namah",region:"西インド"},
+  {name:"カウシカ",specialty:"現世の使命",mantra:"Om Kaushikaya Namah",region:"東インド"},
+];
+const FSTY={大吉:{c:"#ffd700",g:"rgba(255,215,0,.5)"},吉:{c:"#90ee90",g:"rgba(144,238,144,.4)"},中吉:{c:"#87ceeb",g:"rgba(135,206,235,.4)"},中平:{c:"#d4a0ff",g:"rgba(212,160,255,.3)"},注意:{c:"#ffb06b",g:"rgba(255,176,107,.4)"}};
+
+function norm(v){return((v%360)+360)%360;}
+function toJD(y,m,d,h=12){if(m<=2){y--;m+=12;}const A=Math.floor(y/100),B=2-A+Math.floor(A/4);return Math.floor(365.25*(y+4716))+Math.floor(30.6001*(m+1))+d+h/24+B-1524.5;}
+function sunL(jd){const n=jd-2451545,L=(280.46+0.9856474*n)%360,g=((357.528+0.9856003*n)%360)*Math.PI/180;return norm(L+1.915*Math.sin(g)+0.02*Math.sin(2*g));}
+function moonL(jd){const n=jd-2451545,L=(218.316+13.176396*n)%360,M=((134.963+13.064993*n)%360)*Math.PI/180,F=((93.272+13.22935*n)%360)*Math.PI/180,Ms=((357.528+0.9856003*n)%360)*Math.PI/180;return norm(L+6.289*Math.sin(M)-1.274*Math.sin(2*F-M)+0.658*Math.sin(2*F)-0.214*Math.sin(2*M)-0.186*Math.sin(Ms));}
+function calcP(jd){const n=jd-2451545,ay=23.85+(n/365.25)*0.01396;return{sun:norm(sunL(jd)-ay),moon:norm(moonL(jd)-ay)};}
+function calcLagna(lon,lat,jd,bh){const lst=(100.4606184+360.98564774*(jd-2451545)+lon)%360,ob=23.439*Math.PI/180,lr=lat*Math.PI/180,rc=((lst+bh*15)%360)*Math.PI/180;let l=Math.atan2(Math.cos(rc),-(Math.sin(rc)*Math.cos(ob)+Math.tan(lr)*Math.sin(ob)))*180/Math.PI;if(l<0)l+=360;return norm(l-23.85-((jd-2451545)/365.25)*0.01396);}
+function getNak(lon){const i=Math.floor(lon/(360/27))%27,pada=Math.floor((lon%(360/27))/(360/27/4))+1;return{nak:NAKS[i],idx:i,pada};}
+function getRashi(lon){return Math.floor(lon/30)%12;}
+function calcDasha(mlon,by){const ni=Math.floor(mlon/(360/27)),ri=ni%9,frac=(mlon%(360/27))/(360/27),first=DY[ri]*(1-frac);const p=[];let cur=by+first;for(let i=0;i<9;i++){const idx=(ri+i)%9,y=i===0?first:DY[idx];p.push({lord:DL[idx],start:Math.floor(i===0?by:cur),end:Math.floor(i===0?by+first:cur+y)});cur=i===0?by+first:cur+y;}return p;}
+function curD(p){const yr=new Date().getFullYear();return p.find(d=>d.start<=yr&&d.end>yr)||p[p.length-1];}
+const CITIES={"東京":[139.69,35.69],"大阪":[135.50,34.69],"京都":[135.77,35.01],"名古屋":[136.91,35.18],"福岡":[130.42,33.59]};
+function getCoords(p){for(const[c,v]of Object.entries(CITIES)){if(p.includes(c))return v;}return[135.5,35.0];}
+function calcAstro(bd,bt,bp){
+  const[by,bm,bd2]=bd.split('-').map(Number),[bh,bmn]=(bt||'12:00').split(':').map(Number);
+  const jd=toJD(by,bm,bd2,bh+(bmn||0)/60),[clon,clat]=getCoords(bp);
+  const lons=calcP(jd),lagnaLon=calcLagna(clon,clat,jd,bh+(bmn||0)/60);
+  const moonNak=getNak(lons.moon),moonR=RASHIS[getRashi(lons.moon)],lagnaR=RASHIS[getRashi(lagnaLon)];
+  const dp=calcDasha(lons.moon,by),cd=curD(dp),rishi=RISHIS[moonNak.idx%RISHIS.length];
+  return{moonNak,moonR,lagnaR,lagnaLon,curDasha:cd,dasha:dp,rishi};}
+
+const SYS_DAILY=`あなたはナディ占星術の鑑定師です。今日の天運を程よい長さでまとめてください。全体の70%は前向きで温かい内容、30%は「ここは気をつけて」という率直な指摘を入れてください。必ずJSON形式のみで返答:
+{"overall":"今日の総合天運を3〜4文で。うち1文は辛口の注意点","work":"仕事・学業運を2〜3文で。改善すべき点も正直に","love":"恋愛・人間関係運を2〜3文で。耳が痛いことも含めて","health":"健康・養生アドバイスを1〜2文で","lucky_color":"ラッキーカラーと一言理由","lucky_direction":"吉方位（○○方向）","lucky_mantra":"推奨マントラ","fortune":"大吉か吉か中吉か中平か注意","word":"今日の星からのメッセージ（25字以内）"}`;
+const SYS_MEIMEI=`あなたはナディ占星術の鑑定師です。現代的でわかりやすい言葉でナクシャトラとダシャーを中心に鑑定してください。全体の70%は温かく共感的、30%は率直で辛口の視点を入れてください。「正直に言うと」「ここだけは変えてほしい」など愛ある本音を伝えてください。必ずJSON形式のみで返答:
+{"nakshatra_msg":"月ナクシャトラの読み解き3〜5文。このナクシャトラの弱点も率直に","dasha_msg":"現在のダシャーが告げること3〜5文。やってはいけないことも明記","answer":"相談への答えを5〜7文で。甘い見通しだけでなく現実的な課題も","remedy":"処方2〜3文","fortune":"大吉か吉か中吉か中平か注意","key_message":"核心の一言25字以内"}`;
+const SYS_TENMING=`あなたはナディ占星術の第一人者です。温かく共感的で現代的な日本語で長文の鑑定書を作成してください。全体の70〜75%は前向きで温かい内容、25〜30%は率直で辛口の視点を含めてください。「本当のことを言います」「ここだけは変えないと」「葉はこう警告しています」など愛ある厳しい言葉が人の背中を押します。必ずJSON形式のみで返答:
+{"leaf_intro":"葉の開示300字以上","nakshatra":"月ナクシャトラとラグナの詳しい読み解き350字以上。課題・弱点も率直に","dasha":"ダシャーの深い意味と行動指針350字以上。落とし穴・注意点も明記","answer":"相談への答えと今後の展開400字以上。耳が痛い現実・改善点も愛を持って","remedy":"詳しい処方200字以上","fortune":"大吉か吉か中吉か中平か注意","key_message":"核心の一言28字以内"}`;
+const SYS_TAMASHII=`あなたはナディ占星術の最高峰の聖者です。これは魂の設計図——最高峰の特別鑑定です。温かく深く詩的でありながら具体的な現代語で魂に深く響く最長の鑑定書を作成してください。全体の70%は深く温かい内容、30%は率直で辛口の本音を必ず含めてください。「アガスティアの葉は嘘をつきません」「カルマは正直です」など心に刺さる率直な言葉を要所に入れてください。必ずJSON形式のみで返答:
+{"leaf_intro":"葉の開示と魂への歓迎500字以上","karma":"カルマの読み解き500字以上。繰り返しているパターン・手放すべき執着も愛を持って指摘","dharma":"ダルマ（今世の使命）相談に直接答えながら550字以上。耳が痛い現実・変えなければならないことも率直に","future":"未来の道筋3段階500字以上。明るい展望とそのために必要な変化を両方伝える","sadhana":"魂の実践4段階400字以上。今すぐやめるべきこと・手放すべき習慣も含む","message":"聖者から魂へのメッセージ400字以上。甘やかしではなく魂の成長を促す愛ある厳しい言葉で","lucky":{"color":"推奨カラーと理由","direction":"吉方位と活用法","mantra":"推奨マントラと意味","gem":"推奨宝石と身につけ方"},"fortune":"大吉か吉か中吉か中平か注意","key_message":"魂の核心を突く一言30字以内"}`;
+
+function getSys(t){if(t==='daily')return SYS_DAILY;if(t==='meimei')return SYS_MEIMEI;if(t==='tenming')return SYS_TENMING;return SYS_TAMASHII;}
+
+function fallback(t,form,a){
+  const{moonNak,moonR,lagnaR,curDasha,rishi}=a,nm=form.name||'あなた',dir=lagnaR?.dir||'東';
+  const colorMap={'火':'深紅・珊瑚色','土':'緑・アースブラウン','風':'青・水色','水':'白・銀'};
+  const color=colorMap[moonR?.el]||'金色';
+  if(t==='daily')return{overall:"今日は月ナクシャトラ「"+moonNak.nak.name+"」のエネルギーが流れる一日です。特質「"+moonNak.nak.quality+"」の力が高まっており、直感を大切に動くことで良い流れが生まれます。ただし正直に言うと、今日は焦りやすい気配があるので、大切な決断は落ち着いてから行ってください。",work:dir+"方向からの情報や縁が吉。新しい提案は午前中に行うと成果が出やすいでしょう。ただし先週のやり残しに正直に向き合う日でもあります。",love:"人間関係は"+moonNak.nak.quality+"のエネルギーが後押ししています。素直な気持ちを言葉にすることで絆が深まります。ただし感情任せの発言には注意してください。",health:"水分補給を意識して、無理なスケジュールは組まないように。深呼吸を取り入れながら穏やかに過ごしましょう。",lucky_color:color+"（月のエネルギーと共鳴するカラー）",lucky_direction:dir+"方向（意識を向けると吉）",lucky_mantra:moonR?.mantra||'Om Namah Shivaya',fortune:"吉",word:moonNak.nak.name+"の加護があなたを照らす"};
+  if(t==='meimei')return{nakshatra_msg:"あなたの月が宿る「"+moonNak.nak.name+"」は"+moonNak.nak.quality+"の特質を持つ星宿です。シンボル「"+moonNak.nak.symbol+"」が示すように、今この時期あなたの内なる力が目覚めようとしています。ただし正直に言うと、このナクシャトラは感情的になりやすく、冷静さを失うと大切なものを傷つける傾向があります。それが今の最大の課題です。",dasha_msg:"現在の「"+curDasha.lord+"マハーダシャー（大運期）」（"+curDasha.start+"〜"+curDasha.end+"年）はその惑星のテーマが前面に出る時期です。この時期にやってはいけないことは——焦って大きな決断を下すことと、感情的に重要な人間関係を壊すことです。じっくり準備してください。",answer:"ご相談「"+form.question+"」について星はこう告げています——答えはすでにあなたの中にある、と。"+moonNak.nak.quality+"の力を信頼して行動してください。ただし、今のあなたは「わかってはいるけど動けていない」状態ではありませんか？その根本には恐れがあります。その恐れを手放すことが今最も必要な一歩です。",remedy:"推奨宝石「"+(moonR?.gem||'真珠')+"」を左手薬指に。マントラ「"+(moonR?.mantra||'Om Namah Shivaya')+"」を毎日21回。吉方位："+dir+"方向。",fortune:"吉",key_message:rishi.name+"があなたの道を照らす"};
+  if(t==='tenming')return{
+    leaf_intro:nm+"さん、ようこそ。\n\nあなたがここに来たのは偶然ではありません。ナディ占星術とは、数千年前の古代インドの聖者たちがヤシの葉に書き記した宇宙の記録です。担当するのは「"+rishi.name+"」聖者（専門："+rishi.specialty+"）。今日はあなたの星の配置を精密に計算し、今のあなたへの大切なメッセージをお伝えします。\n\n難しく考えず、まるで親しい占術師に語りかけてもらうような気持ちでお読みください。",
+    nakshatra:"月ナクシャトラ「"+moonNak.nak.name+"」第"+moonNak.pada+"パダ。\n\nナクシャトラとはインド占星術の27の月の宿りのことです。シンボル「"+moonNak.nak.symbol+"」で、特質は「"+moonNak.nak.quality+"」です。守護神「"+moonNak.nak.deity+"」の加護のもと、この力があなたの魂に深く刻まれています。\n\nただし本当のことを言います。このナクシャトラの人は自分の才能を過小評価しやすく、チャンスが来ても「まだ準備ができていない」と躊躇する傾向があります。それがあなたの最大のブレーキです。",
+    dasha:"現在は「"+curDasha.lord+"マハーダシャー（大運期）」（"+curDasha.start+"〜"+curDasha.end+"年）の真っ只中です。\n\nダシャーとはインド占星術独自の運気の季節のようなもの。"+curDasha.lord+"の時期は、その惑星が象徴するテーマが人生の前面に出てくる時期です。これは試練でも罰でもなく「今がそのテーマと向き合う最高のタイミング」というサインです。\n\nただし葉はこう警告しています——この時期にやってはいけないことは「同じパターンを繰り返すこと」です。",
+    answer:"ご相談「"+form.question+"」について、星はこう告げています。\n\n答えはすでにあなたの中にあります。今は焦らず自分の内なる声を大切にしながら一歩ずつ進んでください。特に"+dir+"方向への意識と行動が今の状況を動かす鍵となります。\n\nただし耳が痛いことを言います——今のあなたには行動する準備はすでにできています。あとは「やるかやらないか」だけです。考え続けることで決断を先送りにしてきた習慣があるなら、今すぐそれを手放してください。",
+    remedy:"推奨宝石「"+(moonR?.gem||'真珠')+"」を左手薬指に身につけることで月のエネルギーとの共鳴が深まります。\nパワーカラー「"+color+"」を日常に取り入れることも効果的です。\n吉方位は"+dir+"方向。\nマントラ「"+(moonR?.mantra||'Om Namah Shivaya')+"」を毎日就寝前に108回静かに唱えてください。",
+    fortune:"吉",
+    key_message:moonNak.nak.name+"の光があなたの道を照らす"};
+  return{
+    leaf_intro:nm+"さん、こんにちは。\n\nあなたが今日ここに来てくれたこと、それ自体がすでに天の導きによるものです。ナディ占星術とは、数千年前の古代インドの聖者たちが「未来のある人が、この記録を必要とする日が来る」と予め書き記した宇宙のアーカイブです。担当するのは「"+rishi.name+"」聖者。専門は「"+rishi.specialty+"」で、"+rishi.region+"に縁のある魂のガイドです。マントラ「"+rishi.mantra+"」があなたを守護します。\n\n難しく考える必要はありません。今ここに来たあなたの直感、それ自体がすでに正しい答えを探す旅の始まりです。あなたはすでに、正しい方向に歩いています。",
+    karma:"【カルマ（魂の学習テーマ）】\n\nまず「カルマ」という言葉を聞いて重たいイメージを持つ方もいるかもしれません。でも実は、カルマとは単純に「魂の学習テーマ」のことです。\n\n月ナクシャトラ「"+moonNak.nak.name+"」第"+moonNak.pada+"パダが示すのは、あなたの魂が今世に持ち込んできた才能と課題です。シンボル「"+moonNak.nak.symbol+"」の象意が語るように、"+moonNak.nak.quality+"の力があなたの中に宿っています。これは生まれながらのギフトであり、同時に今世で深めるべきテーマでもあります。\n\nカルマは正直です。守護神「"+moonNak.nak.deity+"」の加護のもと、あなたはこれまでの人生で「なんとなくこっちが正しい」という直感を何度も感じてきたはずです。ただし愛を持って伝えます——繰り返してきた「あの人のせいで」「環境のせいで」という思考パターンはありませんか？それがあなたの成長を止めてきた主犯です。手放す時が来ています。",
+    dharma:"【ダルマ（今世の使命）】\n\nダルマとは「今世の使命」のこと。難しく聞こえますが、簡単に言えば「あなたがこの世に生まれてきた理由」です。\n\n現在は「"+curDasha.lord+"マハーダシャー（大運期）」（"+curDasha.start+"〜"+curDasha.end+"年）の真っ只中。ラグナ「"+(lagnaR?.name||'')+"」の持つ"+lagnaR?.el+"のエネルギーと、このダシャーの組み合わせが、今の状況と出来事のすべての背景にあります。\n\nご相談「"+form.question+"」について、星はこう告げています。答えはすでにあなたの中にある、と。アガスティアの葉は嘘をつきません——今のあなたには行動する準備はすでにできています。あとは「やるかやらないか」だけです。\n\n今すぐできることを一つお伝えします。毎朝起床後、"+dir+"方向に向かって「今日、私が大切にしたいことは何だろう？」と自分に問いかける時間を5分作ってください。たったそれだけで流れが変わります。",
+    future:"【未来の道筋】\n\n未来を3つのステージに分けてお伝えします。\n\n▶ 近い未来（3〜6ヶ月以内）\n今は種まきの季節です。目に見える成果を急ぐより、基礎固めと人間関係の丁寧なメンテナンスに時間を使うことが正解です。"+dir+"方向からの縁や情報に注目してください。ただし、「準備してから動こう」という言い訳が癖になっているなら、今すぐ小さくていいから動き始めてください。\n\n▶ 中期の展開（6ヶ月〜2年）\nナクシャトラ「"+moonNak.nak.name+"」の特質「"+moonNak.nak.quality+"」が本格的に開花し始めます。今まで「なんとなく得意だけど表に出していなかった」ことが、突然スポットライトを浴びる出来事が起きやすい時期です。\n\n▶ 長期の展望（2年以降）\n"+curDasha.end+"年以降、あなたの人生は大きく新しいサイクルへと移行します。今悩んでいることが「あの経験があったからこそ」と感じられるほど、大きな成長を遂げているはずです。",
+    sadhana:"【魂の実践（サーダナ）】\n\n①今日から始める\nマントラ「"+(moonR?.mantra||'Om Namah Shivaya')+"」を就寝前に21回静かに唱えてください。\n\n②今週中に\n長い間後回しにしてきた「あること」に、ついに向き合う時です。"+moonNak.nak.quality+"のエネルギーを活用して取り組んでみてください。\n\n③今月中に\n推奨宝石「"+(moonR?.gem||'真珠')+"」を左手薬指に。パワーカラー「"+color+"」を日常に取り入れることも効果的です。\n\n④今すぐやめること\n「まだ準備が整っていない」という言い訳と、他者への責任転嫁。これがあなたの成長を止めてきた最大の習慣です。",
+    message:"【"+rishi.name+"聖者からの特別メッセージ】\n\n"+nm+"さんへ。\n\nあなたはすでに、必要なものをすべて持って生まれてきています。星はそれを証明しています。\n\n「自分なんて大したことない」と感じる瞬間があるかもしれません。でも、星から見れば、あなたはすでに十分すぎるくらいのものを持っています。ただ、それを自分で信じること——そして信じるだけでなく動くこと——それが今のあなたへの最大のメッセージです。\n\n聖者のマントラ「"+rishi.mantra+"」があなたを守護します。あなたの人生は、あなたにしか歩めないかけがえのない旅です。安心して、でも怠けることなく、自分らしく進んでください。\n\n宇宙はいつも、あなたの味方です。",
+    lucky:{color:color+"（月のエネルギーを活性化するカラー）",direction:dir+"方向（移動・活動・就寝の頭の向きが吉）",mantra:(moonR?.mantra||'Om Namah Shivaya')+"（毎日108回唱えると効果的）",gem:(moonR?.gem||'真珠')+"（左手薬指に身につけてください）"},
+    fortune:"吉",key_message:"あなたはすでに必要なものをすべて持っている"};}
+
+let STATE={screen:'menu',svc:'daily',step:'input',result:null,loadMsg:'',err:''};
+function set(s){Object.assign(STATE,s);render();}
+function render(){
+  const app=document.getElementById('app');
+  if(STATE.screen==='menu')app.innerHTML=renderMenu();
+  else if(STATE.step==='input')app.innerHTML=renderInput();
+  else if(STATE.step==='loading')app.innerHTML=renderLoading();
+  else if(STATE.step==='result'&&STATE.result)app.innerHTML=renderResult();
+  bindEvents();}
+
+function renderMenu(){
+  return`
+  <div class="menu-card" style="background:rgba(4,16,20,.96);border-color:rgba(80,180,200,.35)" data-action="start" data-svc="daily">
+    <div style="display:flex;align-items:center;gap:14px">
+      <div style="font-size:30px;animation:fl 2.5s ease infinite">🌅</div>
+      <div style="flex:1">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px">
+          <div class="tl" style="font-size:17px;font-weight:900;letter-spacing:3px">本日の天運</div>
+          <div style="background:rgba(80,180,200,.2);border:1px solid rgba(80,180,200,.5);border-radius:10px;padding:4px 12px;text-align:center"><div style="font-size:9px;color:rgba(100,200,220,.6);letter-spacing:2px;margin-bottom:1px">料金</div><div style="font-size:18px;font-weight:900;color:#60d0e0">¥500</div></div>
+        </div>
+        <div style="font-size:12px;color:#2080a0;margin-top:4px">生年月日のみでOK · 簡潔な今日の天運</div>
+        <div style="margin-top:10px;font-size:13px;color:#60d0e0;line-height:2">
+          今日の星 天運・吉凶<br>
+          ラッキーカラー マントラ 一言
+        </div>
+      </div>
+      <div style="font-size:20px;color:rgba(80,180,200,.4)">›</div>
+    </div>
+  </div>
+  <div class="menu-card" style="background:rgba(20,12,5,.96);border-color:rgba(180,140,60,.35)" data-action="start" data-svc="meimei">
+    <div style="display:flex;align-items:center;gap:14px">
+      <div style="font-size:30px;animation:fl 3s ease infinite">🌿</div>
+      <div style="flex:1">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px">
+          <div class="gd" style="font-size:17px;font-weight:900;letter-spacing:3px">運命透視鑑定</div>
+          <div style="background:rgba(180,140,60,.2);border:1px solid rgba(180,140,60,.5);border-radius:10px;padding:4px 12px;text-align:center"><div style="font-size:9px;color:rgba(220,180,80,.6);letter-spacing:2px;margin-bottom:1px">料金</div><div style="font-size:18px;font-weight:900;color:#daa520">¥1,000</div></div>
+        </div>
+        <div style="font-size:12px;color:#806030;margin-top:4px">ナクシャトラ＋ダシャー · 天運の2倍の内容</div>
+        <div style="margin-top:10px"><span class="pill">ナクシャトラ</span><span class="pill">ダシャー分析</span><span class="pill">相談への答え</span><span class="pill">処方</span></div>
+      </div>
+      <div style="font-size:20px;color:rgba(180,140,60,.4)">›</div>
+    </div>
+  </div>
+  <div class="menu-card" style="background:rgba(4,20,10,.96);border-color:rgba(100,200,130,.35)" data-action="start" data-svc="tenming">
+    <div style="display:flex;align-items:center;gap:14px">
+      <div style="font-size:30px;animation:fl 3.5s ease infinite">🌟</div>
+      <div style="flex:1">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px">
+          <div class="gn" style="font-size:17px;font-weight:900;letter-spacing:3px">天命メンバーズ</div>
+          <div style="background:rgba(100,200,130,.2);border:1px solid rgba(100,200,130,.5);border-radius:10px;padding:4px 12px;text-align:center"><div style="font-size:9px;color:rgba(120,220,150,.6);letter-spacing:2px;margin-bottom:1px">料金</div><div style="font-size:18px;font-weight:900;color:#7ae0a0">¥2,000</div></div>
+        </div>
+        <div style="font-size:12px;color:#306040;margin-top:4px">5章構成 · しっかりとした長文の本格鑑定書</div>
+        <div style="margin-top:10px"><span class="gpill">葉の開示</span><span class="gpill">ナクシャトラ詳細</span><span class="gpill">ダシャー深層</span><span class="gpill">相談</span><span class="gpill">処方</span></div>
+      </div>
+      <div style="font-size:20px;color:rgba(100,200,130,.4)">›</div>
+    </div>
+  </div>
+  <div class="menu-card" style="background:rgba(10,5,20,.96);border-color:rgba(180,120,255,.35)" data-action="start" data-svc="tamashii">
+    <div style="display:flex;align-items:center;gap:14px">
+      <div style="font-size:30px;animation:fl 2s ease infinite">👑</div>
+      <div style="flex:1">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px">
+          <div class="pv" style="font-size:17px;font-weight:900;letter-spacing:3px">魂の設計図</div>
+          <div style="background:rgba(180,120,255,.2);border:1px solid rgba(180,120,255,.5);border-radius:10px;padding:4px 12px;text-align:center"><div style="font-size:9px;color:rgba(200,140,255,.6);letter-spacing:2px;margin-bottom:1px">料金</div><div style="font-size:18px;font-weight:900;color:#c080ff">¥3,000</div></div>
+        </div>
+        <div style="font-size:12px;color:#7050a0;margin-top:4px">カルマ・ダルマ · 6章構成の最長鑑定書</div>
+        <div style="margin-top:10px"><span class="ppill">カルマ</span><span class="ppill">ダルマ（使命）</span><span class="ppill">未来3段階</span><span class="ppill">魂の実践</span><span class="ppill">聖者メッセージ</span></div>
+      </div>
+      <div style="font-size:20px;color:rgba(180,120,255,.4)">›</div>
+    </div>
+  </div>`;}
+
+function renderInput(){
+  const map={daily:{t:"本日の天運",icon:"🌅",cc:"card-blue card-blue-glow",bm:"dbm",txt:"tl"},meimei:{t:"運命透視鑑定",icon:"🌿",cc:"card card-glow",bm:"bm",txt:"gd"},tenming:{t:"天命メンバーズ",icon:"🌟",cc:"card-green card-green-glow",bm:"gbm",txt:"gn"},tamashii:{t:"魂の設計図",icon:"👑",cc:"card-purple card-purple-glow",bm:"pbm",txt:"pv"}};
+  const s=map[STATE.svc];
+  const today=(()=>{const n=new Date(),d=["日","月","火","水","木","金","土"][n.getDay()];return n.getFullYear()+"年"+(n.getMonth()+1)+"月"+n.getDate()+"日（"+d+"曜）";})();
+  return`<div class="${s.cc}">
+    <div style="text-align:center;margin-bottom:16px">
+      <div style="font-size:28px;animation:fl 2s ease infinite">${s.icon}</div>
+      <div class="${s.txt}" style="font-size:16px;font-weight:900;letter-spacing:4px;margin-top:8px">${s.t}</div>
+    </div>
+    ${STATE.svc==='daily'?`<div style="text-align:center;font-size:13px;color:#807040;margin-bottom:14px">${today}</div>
+    <label class="lb">生年月日 <span style="color:#e07070">*</span></label><input class="inp" id="bd" type="date">`
+    :`<div class="g2"><div><label class="lb">お名前</label><input class="inp" id="nm" placeholder="山田 花子"></div>
+    <div><label class="lb">性別</label><select class="inp" id="gd"><option value="">未選択</option><option>男性</option><option>女性</option><option>その他</option></select></div></div>
+    <div class="g2" style="margin-top:12px"><div><label class="lb">生年月日 <span style="color:#e07070">*</span></label><input class="inp" id="bd" type="date"></div>
+    <div><label class="lb">出生時間</label><input class="inp" id="bt" type="time" value="12:00"></div></div>
+    <div style="margin-top:12px"><label class="lb">出生地</label><input class="inp" id="bp" placeholder="東京・大阪・京都…"></div>
+    <div style="margin-top:14px"><label class="lb">葉への問いかけ <span style="color:#e07070">*</span></label>
+    <textarea class="txa" id="q" placeholder="${STATE.svc==='tamashii'?'あなたが今最も深く向き合いたいテーマを書いてください':'今一番知りたいことを書いてください'}"></textarea></div>
+    ${STATE.svc==='tamashii'?'<div style="margin-top:12px"><label class="lb">人生テーマ・夢（任意）</label><textarea class="txa" id="lt" style="min-height:70px" placeholder="例：使命を知りたい・自分のビジネスを持ちたい"></textarea></div>':''}`}
+    ${STATE.err?`<div class="err">${STATE.err}</div>`:''}
+    <button class="${s.bm}" data-action="submit">${s.icon} ${s.t}を開く</button>
+    <button class="bs" data-action="menu">← メニューに戻る</button></div>`;}
+
+function renderLoading(){
+  const map={daily:{cc:"card-blue",txt:"tl",tc:"#60d0e0"},meimei:{cc:"card",txt:"gd",tc:"#daa520"},tenming:{cc:"card-green",txt:"gn",tc:"#7ae0a0"},tamashii:{cc:"card-purple",txt:"pv",tc:"#c080ff"}};
+  const s=map[STATE.svc];
+  return`<div class="${s.cc}" style="text-align:center;padding:70px 24px">
+    <div class="spinner" style="border:2px solid rgba(180,140,60,.2);border-top-color:${s.tc}"></div>
+    <div class="${s.txt}" style="font-size:17px;letter-spacing:5px;margin-bottom:14px">葉を解読中</div>
+    <div style="font-size:13px;color:#8a6a30;animation:pu 1.6s ease infinite">${STATE.loadMsg}</div></div>`;}
+
+function renderResult(){
+  const r=STATE.result,ai=r.ai,flv=ai.fortune||'吉',fs=FSTY[flv]||FSTY['吉'];
+  const rishi=r.astro.rishi,moonNak=r.astro.moonNak;
+  const acc={daily:"#60d0e0",meimei:"#daa520",tenming:"#7ae0a0",tamashii:"#c080ff"}[r.svc];
+  const cc={daily:"card-blue card-blue-glow",meimei:"card card-glow",tenming:"card-green card-green-glow",tamashii:"card-purple card-purple-glow"}[r.svc];
+  const btn={daily:"dbm",meimei:"bm",tenming:"gbm",tamashii:"pbm"}[r.svc];
+  let body='';
+  if(r.svc==='daily'){
+    body=`
+    <div class="card-blue"><div class="tl" style="font-size:14px;font-weight:bold;letter-spacing:3px;margin-bottom:10px">🌟 今日の総合天運</div><div class="dsb"><p style="font-size:14px;line-height:2;color:#c0e8f0">${ai.overall||''}</p></div></div>
+    <div class="card-blue"><div class="tl" style="font-size:13px;font-weight:bold;margin-bottom:8px">💼 仕事・学業運</div><div class="dsb"><p style="font-size:14px;line-height:1.9;color:#c0e8f0">${ai.work||''}</p></div></div>
+    <div class="card-blue"><div class="tl" style="font-size:13px;font-weight:bold;margin-bottom:8px">💕 恋愛・人間関係</div><div class="dsb"><p style="font-size:14px;line-height:1.9;color:#c0e8f0">${ai.love||''}</p></div></div>
+    <div class="card-blue"><div class="tl" style="font-size:13px;font-weight:bold;margin-bottom:8px">🌿 健康・養生</div><div class="dsb"><p style="font-size:14px;line-height:1.9;color:#c0e8f0">${ai.health||''}</p></div></div>
+    <div class="card-blue card-blue-glow">
+      <div class="dv">今日の天の処方</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        ${[{l:"🎨 ラッキーカラー",v:ai.lucky_color||''},{l:"🧭 吉方位",v:ai.lucky_direction||''},{l:"🕉️ マントラ",v:ai.lucky_mantra||''}].map(i=>`<div style="background:rgba(80,180,200,.08);border:1px solid rgba(80,180,200,.2);border-radius:10px;padding:10px;text-align:center"><div style="font-size:9px;color:#406080;margin-bottom:3px">${i.l}</div><div style="font-size:12px;color:#60d0e0;font-weight:bold;line-height:1.5">${i.v}</div></div>`).join('')}
+      </div>
+    </div>
+    <button class="dbm" data-action="menu">← もう一度占う</button>`;
+  }else if(r.svc==='meimei'){
+    body=`
+    ${[{t:"☽ 月ナクシャトラの読み解き",k:"nakshatra_msg"},{t:"⏳ ダシャー（大運期）の分析",k:"dasha_msg"},{t:"⚡ 相談へのお答え",k:"answer"}].map(s=>`<div class="card"><div class="gd" style="font-size:14px;font-weight:bold;letter-spacing:2px;margin-bottom:10px">${s.t}</div><div class="sb"><p style="font-size:14px;line-height:2;color:#e8d5a0;white-space:pre-line">${ai[s.k]||''}</p></div></div>`).join('')}
+    <div class="card card-glow"><div class="dv">聖者からの処方</div><div class="sb"><p style="font-size:14px;line-height:1.9;color:#e8d5a0">${ai.remedy||''}</p></div></div>
+    <button class="bm" data-action="menu">← 新しい葉を探す</button>`;
+  }else if(r.svc==='tenming'){
+    body=`
+    ${[{icon:"📜",t:"葉の開示",k:"leaf_intro"},{icon:"☽",t:"ナクシャトラ鑑定",k:"nakshatra"},{icon:"⏳",t:"ダシャー鑑定",k:"dasha"},{icon:"⚡",t:"相談へのお答え",k:"answer"}].map(s=>`<div class="card-green"><div style="display:flex;align-items:center;gap:10px;margin-bottom:12px"><span style="font-size:20px">${s.icon}</span><div class="gn" style="font-size:14px;font-weight:bold;letter-spacing:2px">${s.t}</div></div><div class="gsb"><p style="font-size:14px;line-height:2.1;color:#c0f0d0;white-space:pre-line">${ai[s.k]||''}</p></div></div>`).join('')}
+    <div class="card-green card-green-glow"><div class="dv">聖者からの処方箋</div><div class="gsb"><p style="font-size:14px;line-height:2;color:#c0f0d0;white-space:pre-line">${ai.remedy||''}</p></div></div>
+    <button class="gbm" data-action="menu">← 新しい葉を探す</button>`;
+  }else{
+    body=`
+    ${[{icon:"📜",t:"葉の開示",sub:"あなたがここに来た意味",k:"leaf_intro"},{icon:"🌀",t:"カルマ（魂の学習テーマ）",sub:"過去からの才能と課題",k:"karma"},{icon:"⚡",t:"ダルマ（今世の使命）",sub:"今の状況と相談への答え",k:"dharma"},{icon:"🌟",t:"未来の道筋",sub:"短期・中期・長期の3段階",k:"future"},{icon:"🕉️",t:"魂の実践（サーダナ）",sub:"今日・今週・今月・継続",k:"sadhana"}].map(s=>`<div class="card-purple"><div style="display:flex;align-items:center;gap:12px;margin-bottom:12px"><div style="width:38px;height:38px;border-radius:50%;background:rgba(180,120,255,.12);border:1px solid rgba(180,120,255,.3);display:flex;align-items:center;justify-content:center;font-size:18px">${s.icon}</div><div><div class="pv" style="font-size:14px;font-weight:bold;letter-spacing:2px">${s.t}</div><div style="font-size:10px;color:#5030a0;margin-top:2px">${s.sub}</div></div></div><div class="pblock">${(ai[s.k]||'').replace(/\n/g,'<br>')}</div></div>`).join('')}
+    <div class="card-purple card-purple-glow">
+      <div style="text-align:center;margin-bottom:14px"><div style="font-size:28px">💌</div>
+      <div class="pv" style="font-size:15px;font-weight:bold;letter-spacing:3px;margin-top:8px">${rishi.name}聖者からの特別メッセージ</div></div>
+      <div style="background:rgba(180,120,255,.08);border:1px solid rgba(180,120,255,.25);border-radius:14px;padding:20px;white-space:pre-line;font-size:15px;line-height:2.3;color:#e8d0ff;font-style:italic;margin-bottom:14px">${(ai.message||'').replace(/\n/g,'<br>')}</div>
+      ${ai.lucky?`<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">${[{l:"💎 推奨宝石",v:ai.lucky.gem||''},{l:"🎨 パワーカラー",v:ai.lucky.color||''},{l:"🧭 吉方位",v:ai.lucky.direction||''},{l:"🕉️ マントラ",v:ai.lucky.mantra||''}].map(i=>`<div style="background:rgba(180,120,255,.07);border:1px solid rgba(180,120,255,.2);border-radius:10px;padding:10px;text-align:center"><div style="font-size:9px;color:#5030a0;margin-bottom:3px">${i.l}</div><div style="font-size:11px;color:#c080ff;font-weight:bold;line-height:1.4">${i.v}</div></div>`).join('')}</div>`:''}
+    </div>
+    <button class="pbm" data-action="menu">← 新しい葉を探す</button>`;}
+  return`<div class="${cc}" style="text-align:center">
+    <div style="font-size:10px;letter-spacing:5px;color:#6a4a18;margin-bottom:8px">${r.svc==='daily'?'🌅':'🌿'} ${['daily'].includes(r.svc)?'本日の天運':r.svc==='meimei'?'運命透視鑑定':r.svc==='tenming'?'天命メンバーズ':'魂の設計図'} · 鑑定結果</div>
+    ${r.form.name?`<div style="font-size:13px;color:#c8a050;margin-bottom:4px">${r.form.name}様の葉が見つかりました</div>`:''}
+    <div style="font-size:11px;color:#6a4a18;margin-bottom:16px">${r.date}</div>
+    <div class="fortune-orb" style="border:2px solid ${fs.c};box-shadow:0 0 30px ${fs.g};background:radial-gradient(circle,rgba(220,180,60,.08),transparent)">
+      <div style="font-size:28px">🌿</div>
+      <div style="font-size:15px;color:${fs.c};font-weight:900;margin-top:4px;letter-spacing:3px">${flv}</div></div>
+    <div style="font-size:15px;color:${acc};letter-spacing:2px;margin:14px 0 10px;font-style:italic">「${ai.key_message||ai.word||''}」</div>
+    ${r.svc!=='daily'?`<div style="font-size:11px;color:#8a6030">担当聖者：${rishi.name}</div>`:''}
+  </div>${body}`;}
+
+function bindEvents(){
+  document.querySelectorAll('[data-action]').forEach(el=>{el.onclick=()=>{const a=el.dataset.action,sv=el.dataset.svc;
+    if(a==='start'){STATE.screen='session';STATE.svc=sv;STATE.step='input';STATE.err='';render();}
+    if(a==='menu'){STATE.screen='menu';STATE.result=null;STATE.err='';render();}
+    if(a==='submit')doSubmit();};});}
+
+async function doSubmit(){
+  const bd=document.getElementById('bd')?.value||'';
+  const bt=document.getElementById('bt')?.value||'12:00';
+  const nm=document.getElementById('nm')?.value||'';
+  const gd=document.getElementById('gd')?.value||'';
+  const bp=document.getElementById('bp')?.value||'';
+  const q=document.getElementById('q')?.value||'';
+  const lt=document.getElementById('lt')?.value||'';
+  if(!bd){set({err:'生年月日を入力してください。'});return;}
+  if(STATE.svc!=='daily'&&!q.trim()){set({err:'相談内容を入力してください。'});return;}
+  const form={name:nm,gender:gd,bd,bt,bp,question:q,lifeTheme:lt};
+  const astro=calcAstro(bd,bt,bp);
+  const svc=STATE.svc;
+  const today=(()=>{const n=new Date(),d=["日","月","火","水","木","金","土"][n.getDay()];return n.getFullYear()+"年"+(n.getMonth()+1)+"月"+n.getDate()+"日（"+d+"曜）";})();
+  const prompt=svc==='daily'
+    ?today+'\n生年月日:'+bd+'\n月ナクシャトラ:'+astro.moonNak.nak.name+'（守護星:'+astro.moonNak.nak.ruler+'）\nダシャー:'+astro.curDasha.lord+'期（'+astro.curDasha.start+'〜'+astro.curDasha.end+'年）\n今日の天運を鑑定してください。'
+    :'【依頼者】'+(nm||'匿名')+'（'+gd+'）\n生年月日:'+bd+' '+bt+' 出生地:'+(bp||'未入力')+'\nラグナ:'+(astro.lagnaR?.name||'')+' 月:'+(astro.moonR?.name||'')+'\n月ナクシャトラ:'+astro.moonNak.nak.name+' 第'+astro.moonNak.pada+'パダ（守護星:'+astro.moonNak.nak.ruler+' シンボル:'+astro.moonNak.nak.symbol+'）\nダシャー:'+astro.curDasha.lord+'期（'+astro.curDasha.start+'〜'+astro.curDasha.end+'年）\n担当聖者:'+astro.rishi.name+'（'+astro.rishi.specialty+'）\n相談:'+q+(lt?'\n人生テーマ:'+lt:'')+'\n鑑定をお願いします。';
+  const maxTok={daily:800,meimei:900,tenming:2000,tamashii:3000}[svc];
+  const loads={daily:["今日の星を読み解き中…","天運を算出中…"],meimei:["ホロスコープを算出中…","聖者が鑑定中…"],tenming:["精密計算中…","ナクシャトラを照合中…","鑑定書を作成中…"],tamashii:["カルマを解析中…","魂の記録を解読中…","深層鑑定書を作成中…"]}[svc];
+  let li=0;set({step:'loading',err:'',loadMsg:loads[0]});
+  const ti=setInterval(()=>{li=(li+1)%loads.length;STATE.loadMsg=loads[li];const el=document.querySelector('[style*="animation:pu"]');if(el)el.textContent=loads[li];},1400);
+  let ai;
+  try{const res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:maxTok,system:getSys(svc),messages:[{role:'user',content:prompt}]})});
+  if(res.ok){const data=await res.json();const raw=(data.content||[]).map(b=>b.text||'').join('');try{ai=JSON.parse(raw.replace(/^```json|^```|```$/gm,'').trim());}catch{ai=fallback(svc,form,astro);}}else{ai=fallback(svc,form,astro);}}catch{ai=fallback(svc,form,astro);}
+  clearInterval(ti);
+  set({step:'result',result:{id:Date.now(),date:new Date().toLocaleString('ja-JP'),svc,form,astro,ai}});}
+render();
+</script>
+</body>
+</html
